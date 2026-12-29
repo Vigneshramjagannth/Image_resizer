@@ -1,0 +1,29 @@
+  :root { --ink:#17262b; --muted:#5f6f74; --line:#cbd6d8; --bg:#eef2f2; --card:#fff; --green:#1f7367; --red:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; }
+  .topbar { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+  h1 { font-size:1.4rem; margin:0; }
+  button, .upload { font:inherit; font-weight:600; border:0; border-radius:6px; padding:11px 18px; cursor:pointer; }
+  .upload, #download { background:var(--green); color:#fff; }
+  .upload:focus-within { outline:3px solid var(--ink); outline-offset:2px; }
+  .upload input { position:absolute; opacity:0; width:1px; height:1px; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .tabs button { background:var(--card); color:var(--ink); border:1px solid var(--line); }
+  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  main { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; max-width:980px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  h2 { font-size:1rem; margin:0 0 12px; }
+  .frame { position:relative; width:100%; max-width:300px; margin:auto; aspect-ratio:413/531; background:#f5f7f7; border:2px dashed var(--line); overflow:hidden; }
+  .frame canvas, .frame img { width:100%; height:100%; display:block; }
+  .placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--muted); text-align:center; padding:16px; pointer-events:none; }
+  .placeholder svg { width:45%; max-height:70%; fill:#cbd6d8; }
+  #editor { cursor:grab; touch-action:none; }
+  .oval { position:absolute; left:20%; top:12%; width:60%; height:62%; border:2px dashed #fff; border-radius:50%; box-shadow:0 0 0 1px rgba(0,0,0,.35); pointer-events:none; }
+  label.zoom { display:flex; gap:10px; align-items:center; margin-top:12px; }
+  label.zoom input { flex:1; accent-color:var(--green); }
+  dl { display:grid; grid-template-columns:1fr auto; gap:6px; margin:16px 0; }
+  dd { margin:0; font-weight:600; }
+  #status { min-height:1.4em; color:var(--green); }
+  #status.error { color:var(--red); }
+  #download { width:100%; }
+  [hidden] { display:none !important; }
